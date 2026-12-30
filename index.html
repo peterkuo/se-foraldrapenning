@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="sv" data-region="SE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Sverige 2026 Föräldrapenning (PBB 59 200 kr, SGI-tak 592 000 kr, max 1 259 kr/dag), 240-dagarsvillkoret, tvillingar/trillingar, 60 dubbeldagar, överlåta 45/90 dagar, preliminärskatt och kollektivavtal föräldralön — 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Föräldrapenning 2026 Kalkylator (Sverige)">
+  <meta property="og:description" content="Exakt BigInt-beräkning för svensk föräldrapenning 2025/2026/2027 (PBB 59 200 kr, max 1 259 kr/dag), 240-dagarsvillkoret, dubbeldagar, överlåtelse och föräldralön offline.">
+  <title>Föräldrapenning 2026 · Sverige</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="SE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M3 12h18"/></svg>
+          <strong id="appTitle" data-text="appTitle">Föräldrapenning 2026</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">SE · 2026 PBB 59 200 kr</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Prisbasbeloppet (PBB) för 2027 är fastställt till 59 600 kr (högsta SGI 596 000 kr, max 1 267 kr/dag fr.o.m. 1 jan 2027). Välj 2027 ovan eller kontrollera aktuella belopp hos Försäkringskassan.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Sparade inställningar hade ett ogiltigt format. Visar säkra standardvärden.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Rensa sparade data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Ett oväntat fel uppstod. Återställ fälten eller ladda om sidan.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Återställ</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Uppgifter</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Detaljer</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Lagstadgad föräldrapenning före skatt (brutto)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Giltig plan · SFB kap. 12</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">438 960 kr</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">P1 231 960 kr + P2 207 000 kr · Est. netto 307 272 kr (30 %)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGrossLabel">Brutto FK</span>
+            <div class="bar-track"><span id="barGrossFill" class="bar-fill is-winner"></span></div>
+            <strong id="barGrossVal" class="bar-val num accent-text" dir="ltr">438 960 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTaxLabel">Prel. skatt</span>
+            <div class="bar-track"><span id="barTaxFill" class="bar-fill is-warn"></span></div>
+            <strong id="barTaxVal" class="bar-val num" dir="ltr">131 688 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Est. netto</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">307 272 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTopUpLabel">Föräldralön</span>
+            <div class="bar-track"><span id="barTopUpFill" class="bar-fill is-info"></span></div>
+            <strong id="barTopUpVal" class="bar-val num" dir="ltr">0 kr</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiP1DailyLabel">Förälder 1 · SGI-dagpenning</span>
+            <strong id="p1DailyOut" class="num accent-text" dir="ltr">1 148 kr/dag</strong>
+            <small id="p1DailySub" class="cell-sub num" dir="ltr">SGI 540 000 kr (tak 592 000 kr)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPoolLabel">Uttagna nettodagar / Pott</span>
+            <strong id="poolOut" class="num accent-text" dir="ltr">480 / 480 d</strong>
+            <small id="poolSub" class="cell-sub num" dir="ltr">390 SGI + 90 lägsta · 0 dubbeldagar</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiNetLabel">Indikativt netto efter skatt</span>
+            <strong id="netOut" class="num" dir="ltr">307 272 kr</strong>
+            <small id="netSub" class="cell-sub num" dir="ltr">−131 688 kr prel. skatt (30 %)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTopUpLabel">Föräldralön (kollektivavtal)</span>
+            <strong id="topUpOut" class="num" dir="ltr">0 kr</strong>
+            <small id="topUpSub" class="cell-sub num" dir="ltr">Ej lagstadgat tillval</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">SGI, reserverade dagar, dubbeldagar &amp; PBB-jämförelse</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Regelverk</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowSgiLabel">SGI-underlag (24 %-gräns &amp; tak)</td>
+                <td id="sgiDetailOut" class="num" dir="ltr">P1 540 000 kr · P2 480 000 kr (gräns 14 208 kr)</td>
+              </tr>
+              <tr>
+                <td data-text="rowPoolLabel">Dagar, dubbeldagar &amp; överlåtelse</td>
+                <td id="poolDetailOut" class="num" dir="ltr">Res. 90 SGI/förälder · Dubbel 0/60 · Överlåt 0/90</td>
+              </tr>
+              <tr>
+                <td data-text="rowAge4Label">4-årsgräns &amp; slutålder</td>
+                <td id="age4DetailOut" class="num" dir="ltr">Max 96 d efter 4 år · t.o.m. 12 år / åk 5</td>
+              </tr>
+              <tr>
+                <td data-text="rowPbbLabel">PBB-jämförelse (2025 / 2026 / 2027)</td>
+                <td id="pbbDetailOut" class="num" dir="ltr">2025: 1 250 · 2026: 1 259 · 2027: 1 267 kr/dag</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Kopiera sammanfattning</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Exportera CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Skriv ut A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Dela</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Ta med scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">År, vårdnad, inkomst, dagar &amp; tillval</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Återställ</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetJointBtn" type="button" class="chip-btn is-active" data-text="presetJoint">Delat 480 d</button>
+          <button id="presetMaxTopUpBtn" type="button" class="chip-btn" data-text="presetMaxTopUp">Tak + 60 dubb + lön</button>
+          <button id="presetTwinsBtn" type="button" class="chip-btn" data-text="presetTwins">Tvillingar 660 d</button>
+          <button id="presetSoleTrBtn" type="button" class="chip-btn" data-text="presetSoleTr">Ensam + överlåt</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="yearLabel">PBB-år (fast kalenderår)</span>
+            <select id="benefitYearIn">
+              <option value="2026" selected data-text="year2026">2026 · PBB 59 200 (1 259/dag)</option>
+              <option value="2025" data-text="year2025">2025 · PBB 58 800 (1 250/dag)</option>
+              <option value="2027" data-text="year2027">2027 · PBB 59 600 (1 267/dag)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="childrenLabel">Antal barn vid födseln</span>
+            <select id="childrenCountIn">
+              <option value="1" selected data-text="children1">1 barn (480 d: 390 + 90)</option>
+              <option value="2" data-text="children2">Tvillingar (660 d: 480 + 180)</option>
+              <option value="3" data-text="children3">Trillingar (840 d: 660 + 180)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="custodyLabel">Vårdnad</span>
+            <select id="custodyModeIn">
+              <option value="joint" selected data-text="custodyJoint">Gemensam (90 res./förälder)</option>
+              <option value="sole" data-text="custodySole">Ensam vårdnad (hela potten)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="scopeLabel">Uttagsomfattning (1/8-delsberäkning)</span>
+            <select id="scopeEighthsIn">
+              <option value="8" selected data-text="scope8">Hel dag (100 % · 1/1)</option>
+              <option value="6" data-text="scope6">Tre fjärdedels (75 % · 3/4)</option>
+              <option value="4" data-text="scope4">Halv dag (50 % · 1/2)</option>
+              <option value="2" data-text="scope2">En fjärdedels (25 % · 1/4)</option>
+              <option value="1" data-text="scope1">En åttondels (12,5 % · 1/8)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="p1IncomeLabel">Förälder 1 årsinkomst (SEK)</span>
+            <input id="p1AnnualIncomeIn" type="text" inputmode="numeric" autocomplete="off" value="540000" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="p1Meets240Label">Förälder 1 uppfyller 240-dagarsvillkoret</span>
+            <select id="p1Meets240In">
+              <option value="1" selected data-text="yesOption">Ja (SGI-nivå från dag 1)</option>
+              <option value="0" data-text="noOption">Nej (250 kr/dag första 180 SGI-dagarna)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="p1SgiDaysLabel">Förälder 1 SGI-dagar</span>
+            <input id="p1SgiDaysIn" type="text" inputmode="numeric" autocomplete="off" value="195" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="p1LagstaDaysLabel">Förälder 1 lägstanivådagar</span>
+            <input id="p1LagstaDaysIn" type="text" inputmode="numeric" autocomplete="off" value="45" dir="ltr">
+          </label>
+
+          <label class="field span-2">
+            <span data-text="priorSgiLabel">Tidigare använda SGI-dagar för barnet</span>
+            <input id="p1PriorChildSgiDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+        </div>
+
+        <details id="p2Details" class="sub-panel">
+          <summary data-text="p2Summary">Förälder 2 (gemensam vårdnad)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="p2IncomeLabel">Förälder 2 årsinkomst (SEK)</span>
+              <input id="p2AnnualIncomeIn" type="text" inputmode="numeric" autocomplete="off" value="480000" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="p2Meets240Label">Förälder 2 uppfyller 240-dagarsvillkoret</span>
+              <select id="p2Meets240In">
+                <option value="1" selected data-text="yesOption">Ja (SGI-nivå från dag 1)</option>
+                <option value="0" data-text="noOption">Nej (250 kr/dag första 180 SGI-dagarna)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="p2SgiDaysLabel">Förälder 2 SGI-dagar</span>
+              <input id="p2SgiDaysIn" type="text" inputmode="numeric" autocomplete="off" value="195" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="p2LagstaDaysLabel">Förälder 2 lägstanivådagar</span>
+              <input id="p2LagstaDaysIn" type="text" inputmode="numeric" autocomplete="off" value="45" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="doubleTransferDetails" class="sub-panel">
+          <summary data-text="doubleTransferSummary">Dubbeldagar &amp; överlåta dagar (1 juli 2024)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field span-2">
+              <span data-text="doubleDaysLabel">Dubbeldagar (max 60/barn inom 15 mån)</span>
+              <input id="doubleDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="transferSgiLabel">Överlåtna SGI-dagar (till annan försäkrad)</span>
+              <input id="transferSgiDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="transferLagstaLabel">Överlåtna lägstanivådagar (180 kr/dag)</span>
+              <input id="transferLagstaDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="transfereeIncomeLabel">Mottagarens årsinkomst (SEK)</span>
+              <input id="transfereeAnnualIncomeIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="transfereeMeets240Label">Mottagaren uppfyller 240-dagarsvillkoret</span>
+              <select id="transfereeMeets240In">
+                <option value="1" selected data-text="yesOption">Ja (SGI-nivå från dag 1)</option>
+                <option value="0" data-text="noOption">Nej (250 kr/dag första 180 SGI-dagarna)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <details id="taxTopUpDetails" class="sub-panel">
+          <summary data-text="taxTopUpSummary">Preliminärskatt &amp; kollektivavtal föräldralön (ej lagstadgat)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="taxRateLabel">Indikativ preliminärskatt (%)</span>
+              <input id="taxRatePctIn" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpMonthsLabel">Föräldralön antal månader (0–12)</span>
+              <input id="topUpMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpBelowLabel">Föräldralön under 10 PBB (%)</span>
+              <input id="topUpBelowCapPctIn" type="text" inputmode="numeric" autocomplete="off" value="10" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpAboveLabel">Föräldralön över 10 PBB (%)</span>
+              <input id="topUpAboveCapPctIn" type="text" inputmode="numeric" autocomplete="off" value="90" dir="ltr">
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="toastUndo">Ångra</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Regelverk, integritet &amp; offline</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="pref-row">
+        <label for="language" data-text="languageLabel">Språk</label>
+        <select id="language">
+          <option value="sv" selected>Svenska (sv-SE)</option>
+          <option value="en">English</option>
+        </select>
+      </section>
+      <section>
+        <h3 data-text="helpScopeHeading">Omfattning &amp; avgränsningar (SFB kap. 12, 25, 28)</h3>
+        <p data-text="helpScopeBody">Beräknar svensk föräldrapenning i exakta heltal (BigInt SEK) för bosatta föräldrar med bosättnings- och arbetsbaserad försäkring och barn födda 2016 eller senare.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="helpStorageHeading">Lokal sparning (frivilligt)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">Spara i denna webbläsare</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Rensa sparade data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updatesHeading">Offline &amp; uppdateringar</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="checkUpdates">Sök uppdatering</button>
+        <p data-text="browserUpdates">Öppna i webbläsaren för senaste version, eller ladda ner offline-filen.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="se-foraldrapenning-offline.html" data-text="download">Spara offline-fil</a>
+        <p data-text="downloadHelp">En fristående HTML-fil som fungerar helt utan internet.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=se-foraldrapenning" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "SE-SFB-AMOUNT: Strict whole SEK integer parser (0 decimals, ungrouped, unsigned, 0..10,000,000 SEK)",
+      "regional": true
+    },
+    "p1AnnualIncomeField": {
+      "kind": "field",
+      "basis": "SFB 25 kap.: Parent 1 annual qualifying income accepts whole SEK integer 0..10,000,000",
+      "regional": true
+    },
+    "p1SgiDaysField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 12 & 17 §§: Parent 1 SGI days strictly bounded by statutory pool & 90 reserved days",
+      "regional": true
+    },
+    "p1LagstaDaysField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 12 & 22 §§: Parent 1 Lägstanivå days bounded by pool and 180-day SGI gate",
+      "regional": true
+    },
+    "doubleDaysField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 4 a § (SFS 2023:905): Dubbeldagar bounded by 60×childCount and both parties' days",
+      "regional": true
+    },
+    "transferSgiDaysField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 17 b § (SFS 2023:905): Non-guardian transfer bounded by 45/90×childCount and reserved days",
+      "regional": true
+    },
+    "taxRatePctField": {
+      "kind": "field",
+      "basis": "Skatteverket / FK: Illustrative preliminary tax withholding percentage accepts integer 0..60",
+      "regional": true
+    },
+    "topUpMonthsField": {
+      "kind": "field",
+      "basis": "Collective agreement Föräldralön duration accepts integer 0..12 months",
+      "regional": true
+    },
+    "childrenCountEnumField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 12 §: Children count enum accepts 1 (480d), 2 (660d), 3 (840d)",
+      "regional": true
+    },
+    "custodyModeEnumField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 15–17 §§: Custody mode enum accepts joint, sole",
+      "regional": true
+    },
+    "scopeEighthsEnumField": {
+      "kind": "field",
+      "basis": "SFB 12 kap. 9 §: Claim scope enum accepts 8 (100%), 6 (75%), 4 (50%), 2 (25%), 1 (12.5%)",
+      "regional": true
+    },
+    "sgi24PctThreshold2026": {
+      "kind": "boundary",
+      "basis": "SFB 25 kap. 3 & 5 §§ + Vägledning 2004:5 pp. 35-36: Raw 14,207 SEK fails SGI (0), 14,208 SEK qualifies (14,200 SEK)",
+      "regional": true
+    },
+    "sgiCeiling10Pbb2026": {
+      "kind": "boundary",
+      "basis": "SFB 12 kap. 26 §: 2026 SGI ceiling at 10×59,200 = 592,000 SEK (max 1,259 SEK/day)",
+      "regional": true
+    },
+    "pbb2026Transition": {
+      "kind": "boundary",
+      "basis": "Regeringen/SCB: PBB uprates from 58,800 (2025, max 1,250) to 59,200 (2026, max 1,259) on 2026-01-01",
+      "regional": true
+    },
+    "pbb2027Transition": {
+      "kind": "boundary",
+      "basis": "Regeringen/SCB: Enacted 2027 PBB uprates from 59,200 (2026, max 1,259) to 59,600 (2027, max 1,267) on 2027-01-01",
+      "regional": true
+    }
+  }
+}

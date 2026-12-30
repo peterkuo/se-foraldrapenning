@@ -1,0 +1,14 @@
+{
+  "name": "Föräldrapenning 2026 Kalkylator (Sverige)",
+  "short_name": "Föräldrapenning",
+  "description": "Sverige 2026 Föräldrapenning (PBB 59 200 kr, SGI-tak 592 000 kr, max 1 259 kr/dag), 240-dagarsvillkoret, tvillingar/trillingar, 60 dubbeldagar, överlåta 45/90 dagar, preliminärskatt & kollektivavtal föräldralön — 100 % offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1b4d7a",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

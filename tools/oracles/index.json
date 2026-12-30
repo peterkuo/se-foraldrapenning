@@ -1,0 +1,1354 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "se-foraldrapenning",
+  "cases": [
+    {
+      "id": "se-01-max-sgi-2026-joint-share",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-25",
+        "SFB-12-26",
+        "PBB-2026"
+      ],
+      "derivation": [
+        "2026 max SGI 10×59,200 = 592,000 SEK -> 1,259 SEK/day; 195×1,259 + 45×180 = 253,605 gross; 30% tax = 76,082 -> 177,523 net"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "720000",
+        "p1SgiDays": "195",
+        "p1LagstaDays": "45",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "taxRatePct": "30"
+      },
+      "expected": {
+        "p1SgiCapped": "592000",
+        "p1FullDailySgi": "1259",
+        "p1GrossSgiTotalSek": "245505",
+        "p1GrossLagstaSek": "8100",
+        "totalGrossSek": "253605",
+        "totalEstTaxSek": "76082",
+        "totalEstNetSek": "177523"
+      }
+    },
+    {
+      "id": "se-02-sgi-floor-100-mid-salary",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-25-5",
+        "SFB-28-7"
+      ],
+      "derivation": [
+        "456,789 SEK rounds DOWN to 456,700 SEK; roundHalfUp(456,700×776/365,000) = 971 SEK/day; 240×971 = 233,040 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "456789",
+        "p1SgiDays": "240",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1SgiCapped": "456700",
+        "p1FullDailySgi": "971",
+        "totalGrossSek": "233040"
+      }
+    },
+    {
+      "id": "se-03-240d-rule-split-180-60",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-35"
+      ],
+      "derivation": [
+        "Fails 240-day rule on 480,000 SEK (1,020 SEK/day): first 180 SGI days @ 250 = 45,000 + next 60 @ 1,020 = 61,200 -> 106,200 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "480000",
+        "p1Meets240": "0",
+        "p1SgiDays": "240",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1FullDailySgi": "1020",
+        "p1GrundDays": "180",
+        "p1SgiRateDays": "60",
+        "p1GrossSgiTotalSek": "106200",
+        "totalGrossSek": "106200"
+      }
+    },
+    {
+      "id": "se-04-sgi-24pct-14207-disqualified",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-25-3",
+        "Vagledning-2004-5"
+      ],
+      "derivation": [
+        "Raw income 14,207 < 14,208 (24%×59,200) -> SGI = 0 (disqualified); Grundnivå 250×390 + 180×90 = 113,700 SEK"
+      ],
+      "input": {
+        "custodyMode": "sole",
+        "p1AnnualIncomeSek": "14207",
+        "p1SgiDays": "390",
+        "p1LagstaDays": "90",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1QualifiesSgi": false,
+        "p1SgiCapped": "0",
+        "p1FullDailySgi": "250",
+        "totalGrossSek": "113700"
+      }
+    },
+    {
+      "id": "se-05-sgi-24pct-14208-qualified",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-25-3",
+        "SFB-25-5",
+        "Vagledning-2004-5"
+      ],
+      "derivation": [
+        "Raw income 14,208 >= 14,208 -> qualifies for SGI, floored to 14,200 SEK; floored to Grundnivå 250/day -> 113,700 SEK"
+      ],
+      "input": {
+        "custodyMode": "sole",
+        "p1AnnualIncomeSek": "14208",
+        "p1SgiDays": "390",
+        "p1LagstaDays": "90",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1QualifiesSgi": true,
+        "p1SgiCapped": "14200",
+        "p1FullDailySgi": "250",
+        "totalGrossSek": "113700"
+      }
+    },
+    {
+      "id": "se-06-exact-776-daily-365k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-28-7"
+      ],
+      "derivation": [
+        "365,000 × 776 / 365,000 = exact 776 SEK/day; 100 days = 77,600 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "365000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1SgiCapped": "365000",
+        "p1FullDailySgi": "776",
+        "totalGrossSek": "77600"
+      }
+    },
+    {
+      "id": "se-07-scope-half-1259-rounds-630",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-9",
+        "SFB-28-10"
+      ],
+      "derivation": [
+        "Half day (4/8) of 1,259 = 629.50 -> rounds UP to 630 SEK/day; 20 cal days = 10 net days (80 eighths) = 12,600 SEK"
+      ],
+      "input": {
+        "scopeEighths": "4",
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "20",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1ScopeDailySgi": "630",
+        "totalNetDaysEighths": "80",
+        "totalGrossSek": "12600"
+      }
+    },
+    {
+      "id": "se-08-scope-three-quarters-944",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-9"
+      ],
+      "derivation": [
+        "3/4 day (6/8) of 1,259 = 944.25 -> 944 SEK/day; 10 cal days = 9,440 SEK"
+      ],
+      "input": {
+        "scopeEighths": "6",
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "10",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1ScopeDailySgi": "944",
+        "totalNetDaysEighths": "60",
+        "totalGrossSek": "9440"
+      }
+    },
+    {
+      "id": "se-09-scope-quarter-315",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-9"
+      ],
+      "derivation": [
+        "1/4 day (2/8) of 1,259 = 314.75 -> 315 SEK/day; 10 cal days = 3,150 SEK"
+      ],
+      "input": {
+        "scopeEighths": "2",
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "10",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1ScopeDailySgi": "315",
+        "totalNetDaysEighths": "20",
+        "totalGrossSek": "3150"
+      }
+    },
+    {
+      "id": "se-10-scope-eighth-157",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-9"
+      ],
+      "derivation": [
+        "1/8 day (1/8) of 1,259 = 157.375 -> 157 SEK/day; 10 cal days = 1,570 SEK"
+      ],
+      "input": {
+        "scopeEighths": "1",
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "10",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1ScopeDailySgi": "157",
+        "totalNetDaysEighths": "10",
+        "totalGrossSek": "1570"
+      }
+    },
+    {
+      "id": "se-11-joint-60-double-45-transfer",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2023-905",
+        "SFB-12-4a",
+        "SFB-12-17b"
+      ],
+      "derivation": [
+        "P1 195×1,259 = 245,505 + P2 (420k->893) 195×893 + 45×180 = 182,235 + Grandparent 45×180 = 8,100 -> 435,840 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "600000",
+        "p1SgiDays": "195",
+        "p1LagstaDays": "0",
+        "p2AnnualIncomeSek": "420000",
+        "p2SgiDays": "195",
+        "p2LagstaDays": "45",
+        "doubleDays": "60",
+        "transferSgiDays": "0",
+        "transferLagstaDays": "45"
+      },
+      "expected": {
+        "p1GrossTotalSek": "245505",
+        "p2FullDailySgi": "893",
+        "p2GrossTotalSek": "182235",
+        "trGrossTotalSek": "8100",
+        "totalGrossSek": "435840"
+      }
+    },
+    {
+      "id": "se-12-twins-660-120-double",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-12-3st",
+        "SFB-12-4a",
+        "SFB-12-13"
+      ],
+      "derivation": [
+        "Twins 660d (480 SGI + 180 lägsta), max 120 double days, age-4 cap 132: 2×(240×1,259 + 90×180) = 636,720 SEK"
+      ],
+      "input": {
+        "childrenCount": "2",
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "240",
+        "p1LagstaDays": "90",
+        "p2AnnualIncomeSek": "592000",
+        "p2SgiDays": "240",
+        "p2LagstaDays": "90",
+        "doubleDays": "120"
+      },
+      "expected": {
+        "poolTotal": "660",
+        "age4SavedCap": "132",
+        "maxDoubleDays": "120",
+        "p1GrossTotalSek": "318360",
+        "p2GrossTotalSek": "318360",
+        "totalGrossSek": "636720"
+      }
+    },
+    {
+      "id": "se-13-triplets-840-180-double",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-12-3st",
+        "SFB-12-4a"
+      ],
+      "derivation": [
+        "Triplets 840d (660 SGI + 180 lägsta), max 180 double days, age-4 cap 168: 2×(330×1,259 + 90×180) = 863,340 SEK"
+      ],
+      "input": {
+        "childrenCount": "3",
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "330",
+        "p1LagstaDays": "90",
+        "p2AnnualIncomeSek": "592000",
+        "p2SgiDays": "330",
+        "p2LagstaDays": "90",
+        "doubleDays": "180"
+      },
+      "expected": {
+        "poolTotal": "840",
+        "poolSgi": "660",
+        "age4SavedCap": "168",
+        "maxDoubleDays": "180",
+        "p1GrossTotalSek": "431670",
+        "totalGrossSek": "863340"
+      }
+    },
+    {
+      "id": "se-14-sole-custody-transferee-double",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-4a",
+        "Vagledning-2002-1"
+      ],
+      "derivation": [
+        "Sole custodian + grandparent transferee taking 30 Dubbeldagar with 60 transferred lägsta days: 390×1,020 + 30×180 + 60×180 = 414,000 SEK"
+      ],
+      "input": {
+        "custodyMode": "sole",
+        "p1AnnualIncomeSek": "480000",
+        "p1SgiDays": "390",
+        "p1LagstaDays": "30",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "doubleDays": "30",
+        "transferSgiDays": "0",
+        "transferLagstaDays": "60"
+      },
+      "expected": {
+        "p1GrossTotalSek": "403200",
+        "trGrossTotalSek": "10800",
+        "totalGrossSek": "414000"
+      }
+    },
+    {
+      "id": "se-15-foraldralon-6m-720k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Kollektivavtal-ITP-Unionen"
+      ],
+      "derivation": [
+        "Illustrative Föräldralön on 720,000 SEK: 10%×592,000 + 90%×128,000 = 174,400/yr -> 14,533/mo, 6m = 87,200 SEK; combined 340,805 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "720000",
+        "p1SgiDays": "195",
+        "p1LagstaDays": "45",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "topUpMonths": "6",
+        "topUpBelowCapPct": "10",
+        "topUpAboveCapPct": "90"
+      },
+      "expected": {
+        "topUpMonthlySek": "14533",
+        "topUpTotalSek": "87200",
+        "combinedGrossWithTopUpSek": "340805"
+      }
+    },
+    {
+      "id": "se-16-year-2025-max-1250",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2025",
+      "evaluationDate": "2025-06-15",
+      "sourceRefs": [
+        "PBB-2025"
+      ],
+      "derivation": [
+        "2025 historical PBB 58,800 -> 10×PBB 588,000 -> roundHalfUp(456,288/365) = 1,250 SEK/day; 100d = 125,000 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "700000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "pbbSek": "58800",
+        "sgiCeilingSek": "588000",
+        "p1FullDailySgi": "1250",
+        "totalGrossSek": "125000"
+      }
+    },
+    {
+      "id": "se-17-year-2027-max-1267",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2027",
+      "evaluationDate": "2027-06-15",
+      "sourceRefs": [
+        "PBB-2027"
+      ],
+      "derivation": [
+        "2027 enacted PBB 59,600 -> 10×PBB 596,000 -> roundHalfUp(462,496/365) = 1,267 SEK/day; 100d = 126,700 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "700000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "pbbSek": "59600",
+        "sgiCeilingSek": "596000",
+        "p1FullDailySgi": "1267",
+        "totalGrossSek": "126700"
+      }
+    },
+    {
+      "id": "se-18-year-2025-24pct-14111-vs-14112",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2025",
+      "evaluationDate": "2025-06-15",
+      "sourceRefs": [
+        "SFB-25-3",
+        "PBB-2025"
+      ],
+      "derivation": [
+        "2025 24%×58,800 = 14,112 SEK: 14,112 qualifies (14,100 SGI), 14,111 fails (0 SGI)"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "14112",
+        "p2AnnualIncomeSek": "14111",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "100",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1QualifiesSgi": true,
+        "p1SgiCapped": "14100",
+        "p2QualifiesSgi": false,
+        "p2SgiCapped": "0",
+        "totalGrossSek": "50000"
+      }
+    },
+    {
+      "id": "se-19-year-2027-24pct-14303-vs-14304",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2027",
+      "evaluationDate": "2027-06-15",
+      "sourceRefs": [
+        "SFB-25-3",
+        "PBB-2027"
+      ],
+      "derivation": [
+        "2027 24%×59,600 = 14,304 SEK: 14,304 qualifies (14,300 SGI), 14,303 fails (0 SGI)"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "14304",
+        "p2AnnualIncomeSek": "14303",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "100",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1QualifiesSgi": true,
+        "p1SgiCapped": "14300",
+        "p2QualifiesSgi": false,
+        "p2SgiCapped": "0",
+        "totalGrossSek": "50000"
+      }
+    },
+    {
+      "id": "se-20-default-joint-540k-480k",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-25",
+        "PBB-2026"
+      ],
+      "derivation": [
+        "Default 2026 joint: P1 540k (1,148/d) 195+45 = 231,960 + P2 480k (1,020/d) 195+45 = 207,000 -> 438,960 gross, 131,688 tax, 307,272 net"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "540000",
+        "p2AnnualIncomeSek": "480000"
+      },
+      "expected": {
+        "p1FullDailySgi": "1148",
+        "p2FullDailySgi": "1020",
+        "p1GrossTotalSek": "231960",
+        "p2GrossTotalSek": "207000",
+        "totalGrossSek": "438960",
+        "totalEstTaxSek": "131688",
+        "totalEstNetSek": "307272"
+      }
+    },
+    {
+      "id": "se-21-breakeven-sgi-117600-vs-117900",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-23",
+        "SFB-28-7"
+      ],
+      "derivation": [
+        "117,900 SEK -> 250.658 -> 251 SEK/day vs 117,600 SEK -> 250.02 -> 250 SEK/day (Grundnivå break-even)"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "117900",
+        "p2AnnualIncomeSek": "117600",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "100",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1FullDailySgi": "251",
+        "p2FullDailySgi": "250",
+        "totalGrossSek": "50100"
+      }
+    },
+    {
+      "id": "se-22-joint-max-300-sgi-90-reserved",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-17"
+      ],
+      "derivation": [
+        "Joint custody max transfer to P1: P1 300 SGI + 90 lägsta = 393,900; P2 keeps 90 reserved SGI = 113,310 -> 507,210 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "300",
+        "p1LagstaDays": "90",
+        "p2AnnualIncomeSek": "592000",
+        "p2SgiDays": "90",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1GrossTotalSek": "393900",
+        "p2GrossTotalSek": "113310",
+        "totalGrossSek": "507210"
+      }
+    },
+    {
+      "id": "se-23-prior-180-sgi-unlocks-240d-fail",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-35"
+      ],
+      "derivation": [
+        "180 prior SGI days already used for child -> parent failing 240-day rule gets full SGI 1,020/day immediately -> 102,000 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "480000",
+        "p1Meets240": "0",
+        "p1PriorChildSgiDays": "180",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1GrundDays": "0",
+        "p1SgiRateDays": "100",
+        "totalGrossSek": "102000"
+      }
+    },
+    {
+      "id": "se-24-prior-180-sgi-unlocks-lagsta-only",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-22"
+      ],
+      "derivation": [
+        "180 prior SGI days unlocks standalone 45 lägstanivå days: 45×180 = 8,100 SEK"
+      ],
+      "input": {
+        "p1PriorChildSgiDays": "180",
+        "p1SgiDays": "0",
+        "p1LagstaDays": "45",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1GrossLagstaSek": "8100",
+        "totalGrossSek": "8100"
+      }
+    },
+    {
+      "id": "se-25-transferee-sgi-own-income",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-17b"
+      ],
+      "derivation": [
+        "45 SGI days transferred to insured grandparent earning 365,000 SEK (776/d): 180×1,259 + 45×776 = 261,540 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "180",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "transferSgiDays": "45",
+        "transfereeAnnualIncomeSek": "365000",
+        "transfereeMeets240": "1"
+      },
+      "expected": {
+        "trSgiCapped": "365000",
+        "trFullDailySgi": "776",
+        "trGrossTotalSek": "34920",
+        "totalGrossSek": "261540"
+      }
+    },
+    {
+      "id": "se-26-transferee-fails-240d-within-180",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-17b",
+        "SFB-12-35"
+      ],
+      "derivation": [
+        "Transferee fails 240-day rule within child first 180 SGI days (100 used): 45×250 = 11,250 + P1 100×1,259 = 137,150 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "592000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "transferSgiDays": "45",
+        "transfereeAnnualIncomeSek": "592000",
+        "transfereeMeets240": "0"
+      },
+      "expected": {
+        "trGrossTotalSek": "11250",
+        "totalGrossSek": "137150"
+      }
+    },
+    {
+      "id": "se-27-tax-0-pct-net-equals-gross",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Skatteverket-Prel"
+      ],
+      "derivation": [
+        "0% tax rate leaves net equal to gross (77,600 SEK)"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "365000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "taxRatePct": "0"
+      },
+      "expected": {
+        "totalGrossSek": "77600",
+        "totalEstTaxSek": "0",
+        "totalEstNetSek": "77600"
+      }
+    },
+    {
+      "id": "se-28-tax-35-pct-municipal-estimate",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Skatteverket-Prel"
+      ],
+      "derivation": [
+        "35% municipal withholding on 77,600 = 27,160 tax -> 50,440 net"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "365000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "taxRatePct": "35"
+      },
+      "expected": {
+        "totalGrossSek": "77600",
+        "totalEstTaxSek": "27160",
+        "totalEstNetSek": "50440"
+      }
+    },
+    {
+      "id": "se-29-foraldralon-below-cap-10pct-only",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Kollektivavtal-ITP-Unionen"
+      ],
+      "derivation": [
+        "480,000 SEK <= 592,000 cap -> 10%×480,000 = 48,000/yr = 4,000/mo, 6m = 24,000; combined 126,000 SEK"
+      ],
+      "input": {
+        "p1AnnualIncomeSek": "480000",
+        "p1SgiDays": "100",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "topUpMonths": "6",
+        "topUpBelowCapPct": "10",
+        "topUpAboveCapPct": "90"
+      },
+      "expected": {
+        "topUpMonthlySek": "4000",
+        "topUpTotalSek": "24000",
+        "combinedGrossWithTopUpSek": "126000"
+      }
+    },
+    {
+      "id": "se-30-sole-full-480-grundniva",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-23",
+        "SFB-12-24"
+      ],
+      "derivation": [
+        "Sole parent with 0 income: 390×250 + 90×180 = 113,700 SEK"
+      ],
+      "input": {
+        "custodyMode": "sole",
+        "p1AnnualIncomeSek": "0",
+        "p1SgiDays": "390",
+        "p1LagstaDays": "90",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "p1QualifiesSgi": false,
+        "p1FullDailySgi": "250",
+        "totalGrossSek": "113700"
+      }
+    },
+    {
+      "id": "se-31-zero-days-zero-payout",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-12"
+      ],
+      "derivation": [
+        "0 claimed days -> 0 net eighths, 0 SEK payout"
+      ],
+      "input": {
+        "p1SgiDays": "0",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0"
+      },
+      "expected": {
+        "totalNetDaysEighths": "0",
+        "totalGrossSek": "0",
+        "totalEstNetSek": "0"
+      }
+    },
+    {
+      "id": "se-32-twins-sole-180-transfer-max",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "se-sfb-fp-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFB-12-17b",
+        "SFB-12-4a"
+      ],
+      "derivation": [
+        "Twins sole custody: max transfer 90×2 = 180 lägsta days + max 120 double days: 300×776 + 180×180 = 265,200 SEK"
+      ],
+      "input": {
+        "childrenCount": "2",
+        "custodyMode": "sole",
+        "p1AnnualIncomeSek": "365000",
+        "p1SgiDays": "300",
+        "p1LagstaDays": "0",
+        "p2SgiDays": "0",
+        "p2LagstaDays": "0",
+        "transferSgiDays": "0",
+        "transferLagstaDays": "180",
+        "doubleDays": "120"
+      },
+      "expected": {
+        "maxTransferTotal": "180",
+        "maxDoubleDays": "120",
+        "p1GrossTotalSek": "232800",
+        "trGrossTotalSek": "32400",
+        "totalGrossSek": "265200"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ",",
+      "group": " ",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "592 000",
+        null
+      ],
+      "min": "0",
+      "max": "10000000",
+      "extra": [
+        [
+          "592000",
+          592000
+        ],
+        [
+          "14208",
+          14208
+        ],
+        [
+          "592 000",
+          null
+        ],
+        [
+          "592,5",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ],
+      "basis": "SE-SFB-AMOUNT: Strict whole SEK integer parser (0 decimals, ungrouped, unsigned, 0..10,000,000 SEK)"
+    },
+    "fields": {
+      "p1AnnualIncomeField": {
+        "field": "p1AnnualIncomeSek",
+        "outputId": "p1FullDailySgi",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "540000",
+          1148
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "10000001",
+            null
+          ],
+          [
+            "540000.5",
+            null
+          ]
+        ],
+        "basis": "SFB 25 kap.: Parent 1 annual qualifying income accepts whole SEK integer 0..10,000,000"
+      },
+      "p1SgiDaysField": {
+        "field": "p1SgiDays",
+        "outputId": "totalGrossSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "195",
+          438960
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "301",
+            null
+          ],
+          [
+            "195.5",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 12 & 17 §§: Parent 1 SGI days strictly bounded by statutory pool & 90 reserved days"
+      },
+      "p1LagstaDaysField": {
+        "field": "p1LagstaDays",
+        "outputId": "totalGrossSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "45",
+          438960
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "91",
+            null
+          ],
+          [
+            "45.5",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 12 & 22 §§: Parent 1 Lägstanivå days bounded by pool and 180-day SGI gate"
+      },
+      "doubleDaysField": {
+        "field": "doubleDays",
+        "outputId": "totalGrossSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "60",
+          438960
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "61",
+            null
+          ],
+          [
+            "10.5",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 4 a § (SFS 2023:905): Dubbeldagar bounded by 60×childCount and both parties' days"
+      },
+      "transferSgiDaysField": {
+        "field": "transferSgiDays",
+        "outputId": "totalGrossSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          438960
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "91",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 17 b § (SFS 2023:905): Non-guardian transfer bounded by 45/90×childCount and reserved days"
+      },
+      "taxRatePctField": {
+        "field": "taxRatePct",
+        "outputId": "totalEstNetSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "30",
+          307272
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "61",
+            null
+          ],
+          [
+            "30.5",
+            null
+          ]
+        ],
+        "basis": "Skatteverket / FK: Illustrative preliminary tax withholding percentage accepts integer 0..60"
+      },
+      "topUpMonthsField": {
+        "field": "topUpMonths",
+        "outputId": "topUpTotalSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "6",
+          27000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "Collective agreement Föräldralön duration accepts integer 0..12 months"
+      },
+      "childrenCountEnumField": {
+        "field": "childrenCount",
+        "outputId": "poolTotal",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1",
+          480
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "4",
+            null
+          ],
+          [
+            "twins",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 12 §: Children count enum accepts 1 (480d), 2 (660d), 3 (840d)"
+      },
+      "custodyModeEnumField": {
+        "field": "custodyMode",
+        "outputId": "totalGrossSek",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "joint",
+          438960
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "shared",
+            null
+          ],
+          [
+            "single",
+            null
+          ],
+          [
+            "JOINT",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 15–17 §§: Custody mode enum accepts joint, sole"
+      },
+      "scopeEighthsEnumField": {
+        "field": "scopeEighths",
+        "outputId": "p1ScopeDailySgi",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "8",
+          1148
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "5",
+            null
+          ],
+          [
+            "100",
+            null
+          ]
+        ],
+        "basis": "SFB 12 kap. 9 §: Claim scope enum accepts 8 (100%), 6 (75%), 4 (50%), 2 (25%), 1 (12.5%)"
+      }
+    },
+    "boundaries": {
+      "sgi24PctThreshold2026": {
+        "field": "p1AnnualIncomeSek",
+        "outputId": "p1SgiCapped",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "p1AnnualIncomeSek": "14207"
+          },
+          0
+        ],
+        "at": [
+          {
+            "p1AnnualIncomeSek": "14208"
+          },
+          14200
+        ],
+        "after": [
+          {
+            "p1AnnualIncomeSek": "14300"
+          },
+          14300
+        ],
+        "basis": "SFB 25 kap. 3 & 5 §§ + Vägledning 2004:5 pp. 35-36: Raw 14,207 SEK fails SGI (0), 14,208 SEK qualifies (14,200 SEK)"
+      },
+      "sgiCeiling10Pbb2026": {
+        "field": "p1AnnualIncomeSek",
+        "outputId": "p1FullDailySgi",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "p1AnnualIncomeSek": "591000"
+          },
+          1256
+        ],
+        "at": [
+          {
+            "p1AnnualIncomeSek": "592000"
+          },
+          1259
+        ],
+        "after": [
+          {
+            "p1AnnualIncomeSek": "700000"
+          },
+          1259
+        ],
+        "basis": "SFB 12 kap. 26 §: 2026 SGI ceiling at 10×59,200 = 592,000 SEK (max 1,259 SEK/day)"
+      },
+      "pbb2026Transition": {
+        "field": "evaluationDate",
+        "outputId": "p1FullDailySgi",
+        "before": [
+          {
+            "p1AnnualIncomeSek": "650000",
+            "evaluationDate": "2025-12-31"
+          },
+          1250
+        ],
+        "at": [
+          {
+            "p1AnnualIncomeSek": "650000",
+            "evaluationDate": "2026-01-01"
+          },
+          1259
+        ],
+        "after": [
+          {
+            "p1AnnualIncomeSek": "650000",
+            "evaluationDate": "2026-01-02"
+          },
+          1259
+        ],
+        "basis": "Regeringen/SCB: PBB uprates from 58,800 (2025, max 1,250) to 59,200 (2026, max 1,259) on 2026-01-01"
+      },
+      "pbb2027Transition": {
+        "field": "evaluationDate",
+        "outputId": "p1FullDailySgi",
+        "before": [
+          {
+            "p1AnnualIncomeSek": "650000",
+            "evaluationDate": "2026-12-31"
+          },
+          1259
+        ],
+        "at": [
+          {
+            "p1AnnualIncomeSek": "650000",
+            "evaluationDate": "2027-01-01"
+          },
+          1267
+        ],
+        "after": [
+          {
+            "p1AnnualIncomeSek": "650000",
+            "evaluationDate": "2027-01-02"
+          },
+          1267
+        ],
+        "basis": "Regeringen/SCB: Enacted 2027 PBB uprates from 59,200 (2026, max 1,259) to 59,600 (2027, max 1,267) on 2027-01-01"
+      }
+    }
+  }
+}
